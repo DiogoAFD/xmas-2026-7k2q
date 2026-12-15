@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 500">
+  <rect width="400" height="500" fill="#e9d6c0"/>
+  <ellipse cx="200" cy="250" rx="140" ry="200" fill="#f0c9a4" stroke="#c39a76" stroke-width="5"/>
+  <path d="M200 70 V430" stroke="#c39a76" stroke-width="5"/>
+  <path d="M110 160 Q200 190 290 160 M105 250 Q200 280 295 250 M115 340 Q200 365 285 340" stroke="#c39a76" stroke-width="4" fill="none"/>
+  <circle cx="200" cy="250" r="26" fill="none" stroke="#9b1c1c" stroke-width="5" stroke-dasharray="6 6"/>
+  <text x="200" y="478" font-family="Courier New, monospace" font-size="22" font-weight="700" text-anchor="middle" fill="#2b1d14">[FOTO PROVISÓRIA]</text>
+</svg>

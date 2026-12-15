@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 400">
+  <defs><linearGradient id="s" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1f2a5a"/><stop offset=".55" stop-color="#c0506a"/><stop offset="1" stop-color="#f2b05e"/></linearGradient></defs>
+  <rect width="300" height="400" fill="url(#s)"/>
+  <circle cx="220" cy="120" r="38" fill="#fff3c4"/>
+  <g fill="#fff" opacity=".9"><circle cx="40" cy="40" r="2"/><circle cx="90" cy="70" r="2.5"/><circle cx="150" cy="30" r="2"/><circle cx="260" cy="40" r="2"/><circle cx="60" cy="110" r="1.5"/><circle cx="180" cy="60" r="1.5"/></g>
+  <path d="M0 250 Q80 190 160 240 T300 220 V400 H0Z" fill="#2c3e50"/>
+  <path d="M0 300 Q100 250 190 300 T300 290 V400 H0Z" fill="#1b2a38"/>
+  <rect x="55" y="215" width="14" height="60" fill="#3b2a1e"/><circle cx="62" cy="205" r="30" fill="#2f6b3a"/><circle cx="45" cy="225" r="20" fill="#3a7d46"/><circle cx="80" cy="225" r="22" fill="#3a7d46"/>
+  <path d="M150 190 C150 170 180 170 180 190 C180 205 150 215 150 235 C150 215 120 205 120 190 C120 170 150 170 150 190Z" fill="#e0334a" transform="translate(0,20)"/>
+  <rect x="200" y="285" width="70" height="50" fill="#e8d9b5"/><polygon points="195,285 235,255 275,285" fill="#9b1c1c"/><rect x="225" y="305" width="20" height="30" fill="#5a3b24"/>
+  <text x="150" y="380" font-family="Courier New, monospace" font-size="17" font-weight="700" text-anchor="middle" fill="#fff">[FOTO PROVISÓRIA]</text>
+</svg>
