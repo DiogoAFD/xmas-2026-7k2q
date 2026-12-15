@@ -68,12 +68,18 @@ window.UI = (() => {
     if (taps.length >= 5) { taps = []; window.dispatchEvent(new Event('ask-bypass')); }
   });
 
+  // Som curto em todos os botões (os jogos com som próprio ficam de fora).
+  document.addEventListener('click', (e) => {
+    const b = e.target.closest && e.target.closest('button');
+    if (b && !b.closest('.simon, .key, .opt')) beep(520, 45, 0.07);
+  }, true);
+
   // Impede zoom/scroll acidentais (pinch, double-tap).
   ['gesturestart', 'gesturechange'].forEach((n) => document.addEventListener(n, (e) => e.preventDefault()));
   let lastEnd = 0;
   document.addEventListener('touchend', (e) => {
     const t = Date.now();
-    if (t - lastEnd < 300 && !(e.target.closest && e.target.closest('input'))) e.preventDefault();
+    if (t - lastEnd < 300 && !(e.target.closest && e.target.closest('input,button,a,#modal'))) e.preventDefault();
     lastEnd = t;
   }, { passive: false });
 

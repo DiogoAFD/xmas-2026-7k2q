@@ -30,7 +30,7 @@ Games.quiz = function (step, ctx) {
         const ok = (await Crypt.hash(opt)) === q.answer;
         b.classList.add(ok ? 'right' : 'wrong');
         UI.beep(ok ? 740 : 180, ok ? 110 : 180); if (!ok) UI.buzz(60);
-        setTimeout(() => ask(i + 1, right + (ok ? 1 : 0)), 850);
+        setTimeout(() => (ok ? ask(i + 1, right + 1) : result(right)), 850);
       };
       box.append(b);
     });
@@ -43,7 +43,7 @@ Games.quiz = function (step, ctx) {
     UI.setTitle(step.title);
     screen.append(
       el('div', 'big center', pass ? step.pass : step.fail),
-      el('p', 'center', right + ' de ' + step.questions.length + ' certas')
+      pass ? el('p', 'center', right + ' de ' + step.questions.length + ' certas') : el('p', 'center', 'Falhaste uma. Só vale acertar em todas.')
     );
     if (pass) {
       if (step.digit) {

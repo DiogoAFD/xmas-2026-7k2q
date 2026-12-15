@@ -50,11 +50,11 @@ Games.focus = function (step, ctx) {
       setTimeout(() => {
         if (!alive) return;
         UI.clear(false);
+        UI.setHint(step.revealHint);
         const pic = el('img', 'focus-final'); pic.src = step.image; pic.alt = '';
         screen.append(
           el('div', 'stamp', 'REVELADO'),
           pic,
-          el('p', 'big center', step.reveal),
           el('div', 'spacer')
         );
         const n = el('button', 'btn', CONFIG.ui.next); n.onclick = () => ctx.next(); screen.append(n);

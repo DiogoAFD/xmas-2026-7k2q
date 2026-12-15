@@ -27,6 +27,7 @@ Games.simon = function (step, ctx) {
 
     let seq = [], level = 0, pos = 0, accepting = false;
     const newSeq = () => { seq = Array.from({ length: N }, () => Math.floor(Math.random() * 4)); level = 1; };
+    const reroll = () => { seq = Array.from({ length: N }, () => Math.floor(Math.random() * 4)); };
     function flash(i, ms = 380) {
       btns[i].classList.add('lit'); UI.beep(COLORS[i].f, ms - 60, 0.15);
       later(() => btns[i].classList.remove('lit'), ms - 80);
@@ -42,8 +43,8 @@ Games.simon = function (step, ctx) {
       flash(i, 260);
       if (i !== seq[pos]) {
         accepting = false; UI.buzz(200); UI.beep(140, 400, 0.2);
-        status.textContent = 'Errado! Recomeçamos.';
-        later(() => { newSeq(); play(); }, 1300);
+        status.textContent = 'Errado! Nova sequência, mesmo nível.';
+        later(() => { reroll(); play(); }, 1300);
         return;
       }
       pos++;

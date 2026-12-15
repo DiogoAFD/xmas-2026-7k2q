@@ -11,14 +11,13 @@ Games.puzzle = function (step, ctx) {
   function run() {
     UI.clear(true);
     const field = el('div', 'field puzzle');
-    const peek = el('button', 'btn ghost peek', '👁 Espreitar (segura)');
-    screen.append(field, peek);
+    screen.append(field);
 
     const fw = field.clientWidth, fh = field.clientHeight;
     const ps = Math.floor(Math.min(fw / COLS, (fh * 0.74) / ROWS));
     const bx = Math.floor((fw - ps * COLS) / 2), by = 4;
     const board = el('div', 'board');
-    Object.assign(board.style, { left: bx + 'px', top: by + 'px', width: ps * COLS + 'px', height: ps * ROWS + 'px', backgroundImage: 'url(' + step.image + ')', backgroundSize: '100% 100%' });
+    Object.assign(board.style, { left: bx + 'px', top: by + 'px', width: ps * COLS + 'px', height: ps * ROWS + 'px' });
     field.append(board);
 
     let placed = 0, z = 10;
@@ -70,13 +69,6 @@ Games.puzzle = function (step, ctx) {
     };
     field.addEventListener('pointerup', end);
     field.addEventListener('pointercancel', end);
-
-    // espreitar a imagem completa enquanto se segura o botão
-    const ov = el('div', 'peek-ov'); ov.style.backgroundImage = 'url(' + step.image + ')'; ov.hidden = true; field.append(ov);
-    const show = (e) => { e.preventDefault(); ov.hidden = false; };
-    const hide = () => { ov.hidden = true; };
-    peek.addEventListener('pointerdown', show);
-    ['pointerup', 'pointercancel', 'pointerleave'].forEach((n) => peek.addEventListener(n, hide));
 
     function done() {
       UI.buzz([60, 40, 120]); UI.beep(880, 220);

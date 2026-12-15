@@ -87,7 +87,7 @@ window.CONFIG = {
       title: 'O caso da bolsa',
       lines: [
         'Primeira pista, Agente.',
-        'O vilão escondeu a bolsa da máquina fotográfica. Segue o rasto, resolve os testes e guarda cada dígito: formam o código do cofre.',
+        'O vilão escondeu três embrulhos pela casa. Segue o rasto, resolve os testes e guarda cada dígito: formam o código do cofre.',
       ],
       button: 'Seguir a pista',
       hint: 'Carrega no botão para ver a primeira charada.',
@@ -110,19 +110,19 @@ window.CONFIG = {
       id: 'l1-quiz',
       type: 'quiz',
       title: 'Prova de identidade',
-      intro: 'Três perguntas só podem ser respondidas pela verdadeira Agente Té. Acerta pelo menos duas.',
-      need: 2,
+      intro: 'Três perguntas só podem ser respondidas pela verdadeira Agente Té. Tens de acertar nas três.',
+      need: 3,
       digit: 1,
       hint: 'Pensa em nós. A resposta certa é a que só tu e eu sabemos.',
       // [PROVISÓRIO] perguntas genéricas, troca por perguntas só vossas.
       // 'answer' é o hash da opção certa: node tools/hash.mjs "texto da opção"
       questions: [
-        { q: 'Que série vimos recentemente juntos?', options: ['Sherlock Holmes', 'Black Mirror', 'Dr. House'], answer: 'b5efb63fc1a882d154879e3b8c00e5a5edafcae246b7294b2503a0a9b5c2f4a1' },
-        { q: 'Quem montou esta missão secreta?', options: ['Moriarty', 'Diogo', 'O Watson'], answer: '08e03398eaeed3a971754181ab2b4a72db84983bddbd948606e1a3cf391e6478' },
-        { q: 'O que andas a procurar neste nível?', options: ['O chapéu do Sherlock', 'A bolsa da máquina fotográfica', 'A chave da casa'], answer: '1034b2d9ac7695ee128cc8e4fac6c082dcdd649d6c19ef293b457f0622516e06' },
+        { q: 'Que série vimos recentemente juntos?', options: ['Sherlock Holmes', 'Mr. Robot', 'The Handmaid\'s Tale'], answer: 'b5efb63fc1a882d154879e3b8c00e5a5edafcae246b7294b2503a0a9b5c2f4a1' },
+        { q: 'Quem montou esta missão secreta?', options: ['Moriarty', 'Eurus Holmes', 'Di'], answer: '1ab0946cbb4a9760e9761130a62ad5ecc9951ce11c76f17d77b465a6dfd3bd21' },
+        { q: 'Qual é o teu nome de código nesta missão?', options: ['Watson', 'Agente Té', 'Lestrade'], answer: '0413e409afe3fb6576b108d1cf6e1b00428ecc927ac18453e86791ca05a7c9ef' },
       ],
       pass: 'Identidade confirmada.',
-      fail: 'O arquivo não está convencido. Tenta outra vez.',
+      fail: 'Resposta errada. O arquivo não está convencido. Tenta outra vez, desde o início.',
     },
     {
       id: 'l1-focus',
@@ -131,22 +131,22 @@ window.CONFIG = {
       intro: 'Uma fotografia desfocada chegou ao arquivo. Mantém o dedo no ecrã para a focar.',
       image: 'assets/img/focus.svg', // [PROVISÓRIO] troca pela foto real
       holdSeconds: 3,
-      reveal: 'Máquina de lavar roupa',
+      revealHint: 'Olha bem para a foto: é uma máquina de lavar roupa. O embrulho está lá dentro.',
       hint: 'Não tires o dedo do ecrã. Quanto mais tempo seguras, mais nítida fica.',
     },
     {
       id: 'l1-bag',
       type: 'gate',
       gate: 'qr2',
-      icon: '📷',
+      icon: '🎁',
       title: 'Pista 2',
       lines: [
         'A fotografia revelou o esconderijo.',
-        'Dentro da bolsa da máquina fotográfica há um QR. Lê-o aqui.',
+        'Encontra o embrulho e desembrulha-o. O QR está lá dentro, visível depois de abrires. Lê-o aqui.',
       ],
-      hint: 'A foto mostra uma máquina de lavar roupa. A bolsa está lá dentro.',
+      hint: 'A foto mostra uma máquina de lavar roupa. O embrulho está lá dentro, e o QR vê-se depois de o abrires.',
       digit: 2,
-      onUnlock: 'Bolsa encontrada. Dígito guardado no caderno.',
+      onUnlock: 'Primeiro embrulho aberto. Dígito guardado no caderno.',
     },
     {
       id: 'l1-selfie', type: 'selfie', title: 'Fotografia de arquivo', tag: 'Nível 1',
@@ -156,17 +156,17 @@ window.CONFIG = {
     {
       id: 'l2-intro', type: 'message', stamp: 'NÍVEL 2', title: 'O sinal remoto',
       lines: [
-        'Primeiro objeto recuperado. Excelente, Agente.',
-        'O segundo está guardado numa caixa fechada, e só abre com o código do cofre. Cada dígito está escondido num teste. Já tens dois no caderno 📓.',
+        'Primeiro embrulho aberto. Excelente, Agente.',
+        'O segundo embrulho só se revela com o código do cofre. Cada dígito está escondido num teste. Já tens dois no caderno 📓.',
       ],
       button: 'Seguir a pista', hint: 'Carrega no botão para começar o Nível 2.',
     },
     {
       id: 'l2-puzzle', type: 'puzzle', title: 'Fotografia rasgada',
-      intro: 'Alguém rasgou uma fotografia em 12 pedaços. Arrasta cada peça para o sítio certo. Podes espreitar a imagem completa.',
+      intro: 'Alguém rasgou uma fotografia em 12 pedaços. Arrasta cada peça para o sítio certo e reconstrói a imagem.',
       image: 'assets/img/puzzle.svg', // [PROVISÓRIO] troca pela foto de vocês
       done: 'Fotografia reconstruída.', digit: 3,
-      hint: 'Começa pelos cantos e pelos bordos. O botão "Espreitar" mostra a imagem completa enquanto o seguras.',
+      hint: 'Começa pelos cantos e pelos bordos: são as peças com um lado liso. Depois vai encaixando as do meio.',
     },
     {
       id: 'l2-sofa', type: 'gate', gate: 'qr3', icon: '🛋️', title: 'Pista 3',
@@ -189,24 +189,24 @@ window.CONFIG = {
       hint: 'Carrega em "Abrir câmara" e tira a selfie.',
     },
     {
-      id: 'l2-box', type: 'gate', gate: 'qr4', icon: '🗄️', title: 'Pista 4',
-      lines: [
-        '"A caixa está escondida onde as roupas esperam por ti, atrás de uma porta que quase ninguém olha."',
-        'Procura-a, e o QR que está junto dela.',
-      ],
-      hint: 'Está no quarto, atrás da porta do roupeiro.',
-      onUnlock: 'Caixa localizada. Falta o código do cofre.',
-    },
-    {
       id: 'l2-vault', type: 'vault', title: 'O cofre',
       intro: 'Escreve os 4 dígitos, pela ordem em que os encontraste. Vê o caderno 📓 se precisares.',
-      done: 'A caixa pode ser aberta. O segundo objeto está lá dentro.',
+      done: 'Código correto. O segundo embrulho está escondido, e a próxima pista diz-te onde.',
       hint: 'O código tem os dígitos 1, 2, 3 e 4 pela ordem. Abre o caderno 📓 em baixo à direita.',
+    },
+    {
+      id: 'l2-box', type: 'gate', gate: 'qr4', icon: '🗄️', title: 'Pista 4',
+      lines: [
+        '"O embrulho está escondido onde as roupas esperam por ti, atrás de uma porta que quase ninguém olha."',
+        'Encontra-a e desembrulha-a: o QR está no embrulho, visível depois de abrires.',
+      ],
+      hint: 'Está no quarto, atrás da porta do roupeiro. O QR vê-se depois de desembrulhar.',
+      onUnlock: 'Segundo embrulho aberto. Falta só o último.',
     },
     {
       id: 'l3-intro', type: 'message', stamp: 'NÍVEL 3', title: 'O último caso',
       lines: [
-        'Dois objetos recuperados. Falta o último, e é o mais difícil de encontrar.',
+        'Dois embrulhos abertos. Falta o último, e é o mais difícil de encontrar.',
         'Primeiro, o corpo tem de estar relaxado: o agente que não descansa, falha.',
       ],
       button: 'Seguir a pista', hint: 'Carrega no botão para o último nível.',
@@ -227,25 +227,25 @@ window.CONFIG = {
       id: 'l3-bed', type: 'gate', gate: 'qr5', icon: '🛏️', title: 'Pista final',
       lines: [
         '"No fim do dia, todos os segredos descansam no mesmo sítio. O último está escondido onde os sonhos começam, debaixo da manta que te aquece."',
-        'Procura o QR junto do objeto.',
+        'Desembrulha-o: o QR está no embrulho, visível depois de abrires.',
       ],
-      hint: 'É na cama. O objeto está debaixo do edredão.',
-      onUnlock: 'Último objeto encontrado. O caso está resolvido.',
+      hint: 'É na cama. O embrulho está debaixo do edredão.',
+      onUnlock: 'Último embrulho aberto. O caso está resolvido.',
     },
     {
       id: 'final', type: 'final', title: 'Caso encerrado',
       image: 'assets/img/puzzle.svg', // [PROVISÓRIO] a mesma foto do puzzle
       lines: [
         'Parabéns, Agente Té. Resolveste todos os casos.',
-        'Feliz Natal. Obrigado por teres aceitado este caso e por resolveres tudo até ao fim. Os presentes são só o pretexto: o melhor da missão foi ter-te ao meu lado.',
+        'Feliz Natal. Obrigado por teres aceite este caso e por resolveres tudo até ao fim. Espero que tenhas gostado da missão tanto como eu gostei de a preparar.',
       ],
-      signature: '— Diogo',
+      signature: '— Di',
       album: ['l1-selfie', 'l2-selfie', 'l3-selfie'],
       hint: 'O caso está encerrado. Não há mais nada para encontrar.',
     },
   ],
 
   // Dígitos do cofre (por ordem). O hash é do código completo escrito pela Té.
-  digits: [6, 9, 5, 1],
-  vault: '0a9d36618574c52bf72f68920983b784736e8f03baab83b94137083cb7f7b666',
+  digits: [2, 9, 0, 8],
+  vault: '5e539dd75585355fe557ede6f9c69484a24a429866f076fabf23f63ab1e11266',
 };
