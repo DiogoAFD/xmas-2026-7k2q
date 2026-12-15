@@ -41,5 +41,13 @@
   <script src="js/games/final.js"></script>
   <script src="js/app.js"></script>
   <script src="js/snow.js"></script>
+  <script>
+    // Se algum ficheiro falhar a carregar (rede instável), avisa em vez de ficar em branco.
+    window.addEventListener('load', function () {
+      if (window.UI && window.CONFIG && window.State && window.Games && document.getElementById('title').textContent) return;
+      var s = document.getElementById('screen');
+      s.innerHTML = '<p>Não consegui carregar tudo. Verifica a ligação e tenta outra vez.</p><button class="btn" onclick="location.reload()">Recarregar</button>';
+    });
+  </script>
 </body>
 </html>

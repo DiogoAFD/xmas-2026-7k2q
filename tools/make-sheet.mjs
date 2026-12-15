@@ -10,8 +10,8 @@ const dir = join(dirname(fileURLToPath(import.meta.url)), 'private');
 const secrets = JSON.parse(readFileSync(join(dir, 'secrets.json'), 'utf8'));
 const base = (process.argv[2] || 'https://diogoafd.github.io/xmas-2026-7k2q/').replace(/\/?$/, '/');
 const where = {
-  qr0: 'Porta de entrada', qr1: 'Dentro da porta do frigorífico', qr2: 'Dentro da bolsa da máquina fotográfica (máquina de lavar roupa)',
-  qr3: 'Debaixo da almofada do sofá', qr4: 'Na caixa, atrás da porta do roupeiro', qr5: 'Na massage gun, debaixo do edredão (cama)',
+  qr0: 'Porta de entrada', qr1: 'Dentro da porta do frigorífico', qr2: 'Embrulho na máquina de lavar roupa (bolsa da máquina fotográfica)',
+  qr3: 'Debaixo da almofada do sofá', qr4: 'Embrulho da caixa, atrás da porta do roupeiro', qr5: 'Embrulho da massage gun, debaixo do edredão (cama)',
 };
 let cells = '', labels = '# Etiquetas dos QR (só para ti)\n\nURL base: ' + base + '\n\n';
 let n = 1;

@@ -23,18 +23,22 @@ Games.quiz = function (step, ctx) {
     screen.append(el('p', 'big', q.q));
     const box = el('div', 'opts');
     let locked = false;
+    const note = el('p', 'center', '');
     q.options.forEach((opt) => {
       const b = el('button', 'btn ghost opt', opt);
       b.onclick = async () => {
-        if (locked) return; locked = true;
+        if (locked || b.disabled) return; locked = true;
         const ok = (await Crypt.hash(opt)) === q.answer;
         b.classList.add(ok ? 'right' : 'wrong');
         UI.beep(ok ? 740 : 180, ok ? 110 : 180); if (!ok) UI.buzz(60);
-        setTimeout(() => (ok ? ask(i + 1, right + 1) : result(right)), 850);
+        if (ok) { setTimeout(() => ask(i + 1, right + 1), 850); return; }
+        // Errou: fica nesta pergunta, só essa opção fica desativada.
+        b.disabled = true; note.textContent = 'Errada. Tenta outra vez.';
+        locked = false;
       };
       box.append(b);
     });
-    screen.append(box);
+    screen.append(box, note);
   }
 
   function result(right) {

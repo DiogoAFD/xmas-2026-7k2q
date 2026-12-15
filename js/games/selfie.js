@@ -8,8 +8,10 @@ Games.selfie = function (step, ctx) {
   UI.clear(false); UI.setTitle(step.title); UI.setHint(step.hint);
   screen.append(el('div', 'big', step.title), el('p', null, step.intro), el('div', 'spacer'));
   screen.append(UI.nextBtn('Abrir câmara', start));
-  // Só se oferece saltar se a câmara não funcionar (ver start/catch).
+  // Só se oferece saltar se a câmara não funcionar (ver start/catch) ou em modo de teste.
   const skipBtn = () => { const sk = el('button', 'btn ghost', 'Não consigo · Saltar'); sk.onclick = () => ctx.next(); screen.append(sk); };
+
+  if (CONFIG.testMode) skipBtn();
 
   async function start() {
     UI.clear(false);
@@ -24,7 +26,7 @@ Games.selfie = function (step, ctx) {
       screen.append(UI.nextBtn('📸 Tirar selfie', () => shoot(video)));
     } catch (e) {
       info.textContent = 'A câmara não abriu. Podes tirar a foto com a câmara do telemóvel:';
-      video.remove(); fallback(); skipBtn();
+      video.remove(); fallback(); if (!CONFIG.testMode) skipBtn();
     }
   }
 

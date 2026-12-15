@@ -5,6 +5,9 @@
 //  Textos marcados com [PROVISÓRIO] são para tu reescreveres.
 // ============================================================
 window.CONFIG = {
+  // true = mostra "Saltar" nas selfies. METE false ANTES DE ENVIARES À TÉ.
+  testMode: true,
+
   salt: '3fd15939a62549bc',
 
   // Hash do código secreto para saltar o passo atual.
@@ -41,19 +44,19 @@ window.CONFIG = {
       stamp: 'CONFIDENCIAL',
       lines: [
         'Agente Té,',
-        'Chegou-nos um dossiê com a marca de uma mente brilhante e perigosa. Alguém espalhou três objetos pela vossa casa, e só a melhor detetive da agência os pode encontrar.',
-        'A missão só arranca quando pisares território seguro. Até lá, um aquecimento.',
+        'Chegou-nos um caso. Alguém escondeu três embrulhos lá por casa e só tu os consegues encontrar.',
+        'A missão só começa a sério quando chegares a casa. Até lá, aquece com um jogo.',
       ],
       button: 'Aceitar o caso',
-      hint: 'Carrega no botão. Os detetives começam sempre por aceitar o caso.',
+      hint: 'Carrega no botão para aceitar o caso.',
     },
     {
       id: 'hearts',
       type: 'hearts',
       title: 'Treino de reflexos',
-      intro: 'Corações em fuga! Apanha o máximo que conseguires em 30 segundos. Toca neles antes que desapareçam.',
+      intro: 'Apanha o máximo de corações que conseguires em 30 segundos. Toca neles antes que desapareçam.',
       seconds: 30,
-      hint: 'Toca diretamente nos corações. Os que estão a piscar vão desaparecer primeiro.',
+      hint: 'Toca nos corações. Os que piscam desaparecem primeiro.',
     },
     {
       id: 'prologue-msg',
@@ -61,11 +64,11 @@ window.CONFIG = {
       title: 'Mensagem cifrada',
       // [PROVISÓRIO] — escreve aqui a tua mensagem de Natal
       lines: [
-        'Boa, Agente Té. Os reflexos estão afiados.',
-        'Feliz Natal. Prepara-te: esta noite tens uma missão especial à tua espera.',
+        'Boa, Agente Té. Os reflexos estão em dia.',
+        'Feliz Natal. Quando chegares a casa, tens uma missão à tua espera.',
       ],
       button: 'Continuar',
-      hint: 'Lê a mensagem e carrega em continuar.',
+      hint: 'Lê e carrega em continuar.',
     },
     {
       id: 'locked',
@@ -74,10 +77,10 @@ window.CONFIG = {
       replay: 'hearts', // permite voltar a jogar até o QR ser lido
       title: 'Missão bloqueada 🔒',
       lines: [
-        'A missão só começa quando chegares a casa.',
+        'A missão só começa em casa.',
         'Procura o primeiro QR na porta de entrada.',
       ],
-      hint: 'Está na porta de entrada de casa. Usa a câmara do telemóvel e aponta ao QR.',
+      hint: 'Está na porta de entrada. Aponta a câmara ao QR.',
       onUnlock: 'Acesso concedido. Nível 1 desbloqueado.',
     },
     {
@@ -87,10 +90,10 @@ window.CONFIG = {
       title: 'O caso da bolsa',
       lines: [
         'Primeira pista, Agente.',
-        'O vilão escondeu três embrulhos pela casa. Segue o rasto, resolve os testes e guarda cada dígito: formam o código do cofre.',
+        'Há três embrulhos escondidos pela casa. Resolve os testes e guarda os dígitos que vais ganhando: juntos dão o código do cofre.',
       ],
       button: 'Seguir a pista',
-      hint: 'Carrega no botão para ver a primeira charada.',
+      hint: 'Carrega no botão para ver a primeira pista.',
     },
     {
       id: 'l1-riddle',
@@ -100,39 +103,39 @@ window.CONFIG = {
       title: 'Pista 1',
       // [PROVISÓRIO] charada → frigorífico
       lines: [
-        '"Sou uma caixa que vive sempre de porta fechada. Tenho luz, mas só quando me abres. Guardo o que não pode estragar, e hoje guardo também um segredo, escondido onde só o frio chega."',
-        'Quando o encontrares, lê o QR com a câmara.',
+        '"Não sou casa, mas tenho porta. Tenho luz, mas só quando me abres. Lá dentro está sempre frio."',
+        'Quando o encontrares, lê o QR.',
       ],
-      hint: 'É um eletrodoméstico da cozinha, e o QR está por dentro da porta.',
-      onUnlock: 'Código aceite. Antes de avançares, o arquivo precisa de confirmar que és mesmo tu.',
+      hint: 'É um eletrodoméstico da cozinha. O QR está por dentro da porta.',
+      onUnlock: 'Código aceite. Agora prova que és mesmo tu.',
     },
     {
       id: 'l1-quiz',
       type: 'quiz',
       title: 'Prova de identidade',
-      intro: 'Três perguntas só podem ser respondidas pela verdadeira Agente Té. Tens de acertar nas três.',
+      intro: 'Três perguntas que só a verdadeira Agente Té sabe. Tens de acertar nas três.',
       need: 3,
       digit: 1,
-      hint: 'Pensa em nós. A resposta certa é a que só tu e eu sabemos.',
+      hint: 'Pensa em nós os dois.',
       // [PROVISÓRIO] perguntas genéricas, troca por perguntas só vossas.
       // 'answer' é o hash da opção certa: node tools/hash.mjs "texto da opção"
       questions: [
         { q: 'Que série vimos recentemente juntos?', options: ['Sherlock Holmes', 'Mr. Robot', 'The Handmaid\'s Tale'], answer: 'b5efb63fc1a882d154879e3b8c00e5a5edafcae246b7294b2503a0a9b5c2f4a1' },
         { q: 'Quem montou esta missão secreta?', options: ['Moriarty', 'Eurus Holmes', 'Di'], answer: '1ab0946cbb4a9760e9761130a62ad5ecc9951ce11c76f17d77b465a6dfd3bd21' },
-        { q: 'Qual é o teu nome de código nesta missão?', options: ['Watson', 'Agente Té', 'Lestrade'], answer: '0413e409afe3fb6576b108d1cf6e1b00428ecc927ac18453e86791ca05a7c9ef' },
+        { q: 'Como se chama o melhor amigo e parceiro de Sherlock?', options: ['Lestrade', 'Watson', 'Mycroft'], answer: '4308c1f381b4cb6d18e16034bd2572dafcf4c8f58a4804adb5e53ae72cd597dc' },
       ],
       pass: 'Identidade confirmada.',
-      fail: 'Resposta errada. O arquivo não está convencido. Tenta outra vez, desde o início.',
+      fail: 'Resposta errada. Tenta outra vez.',
     },
     {
       id: 'l1-focus',
       type: 'focus',
       title: 'Prova de foco',
-      intro: 'Uma fotografia desfocada chegou ao arquivo. Mantém o dedo no ecrã para a focar.',
+      intro: 'Chegou uma fotografia desfocada. Mantém o dedo no ecrã para a pôr em foco.',
       image: 'assets/img/focus.svg', // [PROVISÓRIO] troca pela foto real
       holdSeconds: 3,
       revealHint: 'Olha bem para a foto: é uma máquina de lavar roupa. O embrulho está lá dentro.',
-      hint: 'Não tires o dedo do ecrã. Quanto mais tempo seguras, mais nítida fica.',
+      hint: 'Não tires o dedo do ecrã. Quanto mais seguras, mais nítida fica.',
     },
     {
       id: 'l1-bag',
@@ -141,29 +144,29 @@ window.CONFIG = {
       icon: '🎁',
       title: 'Pista 2',
       lines: [
-        'A fotografia revelou o esconderijo.',
-        'Encontra o embrulho e desembrulha-o. O QR está lá dentro, visível depois de abrires. Lê-o aqui.',
+        'A foto mostra onde está o primeiro embrulho.',
+        'Abre-o e lê o QR.',
       ],
-      hint: 'A foto mostra uma máquina de lavar roupa. O embrulho está lá dentro, e o QR vê-se depois de o abrires.',
+      hint: 'A foto mostra uma máquina de lavar roupa. O embrulho está lá dentro.',
       digit: 2,
-      onUnlock: 'Primeiro embrulho aberto. Dígito guardado no caderno.',
+      onUnlock: 'Primeiro embrulho encontrado. Dígito guardado no caderno.',
     },
     {
       id: 'l1-selfie', type: 'selfie', title: 'Fotografia de arquivo', tag: 'Nível 1',
-      intro: 'Todo o agente precisa de uma foto no dossiê. Tira uma selfie para o arquivo.',
+      intro: 'Hora de uma selfie para o arquivo.',
       hint: 'Carrega em "Abrir câmara", autoriza o acesso e tira a selfie.',
     },
     {
       id: 'l2-intro', type: 'message', stamp: 'NÍVEL 2', title: 'O sinal remoto',
       lines: [
-        'Primeiro embrulho aberto. Excelente, Agente.',
-        'O segundo embrulho só se revela com o código do cofre. Cada dígito está escondido num teste. Já tens dois no caderno 📓.',
+        'Primeiro embrulho aberto. Boa, Agente.',
+        'O segundo só aparece com o código do cofre. Cada dígito está escondido num teste. Já tens dois no caderno 📓.',
       ],
       button: 'Seguir a pista', hint: 'Carrega no botão para começar o Nível 2.',
     },
     {
       id: 'l2-puzzle', type: 'puzzle', title: 'Fotografia rasgada',
-      intro: 'Alguém rasgou uma fotografia em 12 pedaços. Arrasta cada peça para o sítio certo e reconstrói a imagem.',
+      intro: 'Alguém rasgou uma fotografia em 12 pedaços. Arrasta as peças para o sítio certo.',
       image: 'assets/img/puzzle.svg', // [PROVISÓRIO] troca pela foto de vocês
       done: 'Fotografia reconstruída.', digit: 3,
       hint: 'Começa pelos cantos e pelos bordos: são as peças com um lado liso. Depois vai encaixando as do meio.',
@@ -171,66 +174,66 @@ window.CONFIG = {
     {
       id: 'l2-sofa', type: 'gate', gate: 'qr3', icon: '🛋️', title: 'Pista 3',
       lines: [
-        '"Todos os dias te recebo de braços abertos. Guardo o teu cansaço, os teus filmes e as tuas séries. Procura debaixo do que te apoia a cabeça quando te sentas em mim."',
-        'Quando encontrares o QR, lê-o aqui.',
+        '"Recebo-te todos os dias de braços abertos. É aqui que vês filmes e séries. A pista está debaixo do que te apoia a cabeça."',
+        'Quando a encontrares, lê o QR.',
       ],
       hint: 'É onde se vê a televisão. O QR está debaixo de uma almofada.',
       onUnlock: 'Sinal encontrado. Falta decifrá-lo.',
     },
     {
       id: 'l2-simon', type: 'simon', title: 'Comando remoto', length: 6,
-      intro: 'O comando emite uma sequência de cores. Observa e repete, uma de cada vez, até à sexta.',
+      intro: 'O comando mostra uma sequência de cores. Repete-a pela mesma ordem, até à sexta.',
       done: 'Sequência decifrada.', digit: 4,
-      hint: 'Repete pela mesma ordem. Se falhares, a sequência recomeça do início.',
+      hint: 'Repete pela mesma ordem. Se falhares, a sequência muda mas ficas no mesmo nível.',
     },
     {
       id: 'l2-selfie', type: 'selfie', title: 'Fotografia de arquivo', tag: 'Nível 2',
-      intro: 'Mais uma para o dossiê. Já tens os quatro dígitos. Tira uma selfie de vitória.',
+      intro: 'Mais uma para o arquivo. Já tens os quatro dígitos.',
       hint: 'Carrega em "Abrir câmara" e tira a selfie.',
     },
     {
       id: 'l2-vault', type: 'vault', title: 'O cofre',
-      intro: 'Escreve os 4 dígitos, pela ordem em que os encontraste. Vê o caderno 📓 se precisares.',
-      done: 'Código correto. O segundo embrulho está escondido, e a próxima pista diz-te onde.',
+      intro: 'Escreve os 4 dígitos pela ordem em que os encontraste. Se precisares, abre o caderno 📓.',
+      done: 'Código certo. O segundo embrulho está escondido e a próxima pista diz-te onde.',
       hint: 'O código tem os dígitos 1, 2, 3 e 4 pela ordem. Abre o caderno 📓 em baixo à direita.',
     },
     {
       id: 'l2-box', type: 'gate', gate: 'qr4', icon: '🗄️', title: 'Pista 4',
       lines: [
-        '"O embrulho está escondido onde as roupas esperam por ti, atrás de uma porta que quase ninguém olha."',
-        'Encontra-a e desembrulha-a: o QR está no embrulho, visível depois de abrires.',
+        '"Aqui as roupas esperam por ti. O embrulho está atrás de uma porta que quase nunca abres."',
+        'Quando o encontrares, lê o QR.',
       ],
-      hint: 'Está no quarto, atrás da porta do roupeiro. O QR vê-se depois de desembrulhar.',
+      hint: 'Está no quarto, atrás da porta do roupeiro.',
       onUnlock: 'Segundo embrulho aberto. Falta só o último.',
     },
     {
       id: 'l3-intro', type: 'message', stamp: 'NÍVEL 3', title: 'O último caso',
       lines: [
-        'Dois embrulhos abertos. Falta o último, e é o mais difícil de encontrar.',
-        'Primeiro, o corpo tem de estar relaxado: o agente que não descansa, falha.',
+        'Dois embrulhos abertos. Falta só o último.',
+        'Mas primeiro tens de relaxar: um agente cansado falha.',
       ],
       button: 'Seguir a pista', hint: 'Carrega no botão para o último nível.',
     },
     {
       id: 'l3-massage', type: 'massage', title: 'Massagem de emergência', seconds: 20,
-      intro: 'As costas do agente estão em nós. Toca sem parar na zona dolorida e enche a barra em 20 segundos. Se pararem, a tensão volta.',
+      intro: 'As costas do agente estão cheias de nós. Toca sem parar na zona dolorida e enche a barra em 20 segundos. Se parares, a tensão volta.',
       image: 'assets/img/massage.svg', // [PROVISÓRIO] troca pela foto das costas/pés
-      fail: 'A tensão voltou. Vai de novo, com mais ritmo.', done: 'Tensão eliminada. O agente está pronto.',
+      fail: 'A tensão voltou. Tenta outra vez, com mais ritmo.', done: 'Tensão eliminada.',
       hint: 'Toca no ecrã o mais depressa possível, com um dedo ou os dois.',
     },
     {
       id: 'l3-selfie', type: 'selfie', title: 'Fotografia de arquivo', tag: 'Nível 3',
-      intro: 'Última foto para o dossiê, depois da massagem. Mostra essa cara de relaxada.',
+      intro: 'Última foto para o arquivo. Mostra essa cara de relaxada.',
       hint: 'Carrega em "Abrir câmara" e tira a selfie.',
     },
     {
       id: 'l3-bed', type: 'gate', gate: 'qr5', icon: '🛏️', title: 'Pista final',
       lines: [
-        '"No fim do dia, todos os segredos descansam no mesmo sítio. O último está escondido onde os sonhos começam, debaixo da manta que te aquece."',
-        'Desembrulha-o: o QR está no embrulho, visível depois de abrires.',
+        '"No fim do dia, os segredos vão dormir ao mesmo sítio. Este está debaixo da manta que te aquece."',
+        'Quando o encontrares, lê o QR.',
       ],
-      hint: 'É na cama. O embrulho está debaixo do edredão.',
-      onUnlock: 'Último embrulho aberto. O caso está resolvido.',
+      hint: 'É na cama, debaixo do edredão.',
+      onUnlock: 'Último embrulho aberto. Caso resolvido.',
     },
     {
       id: 'final', type: 'final', title: 'Caso encerrado',

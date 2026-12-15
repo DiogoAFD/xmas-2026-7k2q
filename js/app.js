@@ -75,7 +75,7 @@
   };
 
   // ----- Rever passos já feitos (só leitura, sem refazer desafios) -----
-  const stepLabel = (s) => s.title + (s.tag ? ' · ' + s.tag : '');
+  const stepLabel = (s) => (s.type === 'selfie' ? 'Selfie' : s.title) + (s.tag ? ' · ' + s.tag : '');
   async function renderReview(i) {
     const step = steps[i], st = State.get();
     UI.clear(false);
@@ -186,6 +186,11 @@
         }
         card.append(list);
         if (viewIdx !== null) { const r = el('button', 'btn', '↩ Voltar ao ponto onde estava'); r.onclick = () => { close(); goView(null); }; card.append(r); }
+      }
+      if (CONFIG.testMode) {
+        const z = el('button', 'btn ghost', '↺ Repor jogo (só em teste)');
+        z.onclick = () => { if (confirm('Apagar todo o progresso deste telemóvel?')) { State.reset(); viewIdx = null; close(); render(); UI.alertBox('Reposto', 'O progresso foi apagado. Recomeça o caso.'); } };
+        card.append(z);
       }
       const c = el('button', 'btn ghost', CONFIG.ui.hintClose); c.onclick = close; card.append(c);
     });
